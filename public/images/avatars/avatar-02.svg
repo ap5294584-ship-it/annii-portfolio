@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#2a1418"/>
+      <stop offset="56%" stop-color="#121014"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </radialGradient>
+    <linearGradient id="metal2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8ecf0"/>
+      <stop offset="52%" stop-color="#8b929c"/>
+      <stop offset="100%" stop-color="#23262c"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" fill="url(#bg2)"/>
+  <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(255,42,60,0.22)" stroke-width="1" stroke-dasharray="4 6"/>
+  <polygon points="80,26 108,42 108,74 80,90 52,74 52,42" fill="url(#metal2)" stroke="#e8ecf0" stroke-width="1" stroke-opacity="0.35"/>
+  <circle cx="80" cy="58" r="14" fill="#111216" stroke="#ff2a3c" stroke-width="2"/>
+  <circle cx="80" cy="58" r="5" fill="#ff2a3c"/>
+  <path d="M28 148c5-30 26-47 52-47s47 17 52 47" fill="url(#metal2)"/>
+  <line x1="56" y1="120" x2="104" y2="120" stroke="#ff2a3c" stroke-width="2" stroke-opacity="0.85"/>
+  <circle cx="80" cy="120" r="3" fill="#e8ecf0"/>
+</svg>

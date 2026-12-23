@@ -1,0 +1,89 @@
+# Anurag Pandey — Complete Machine-Readable Profile
+
+This document provides an accurate, factual summary of Anurag Pandey's academic profile, technical skills, projects, interests, and contact information. It contains only verified details supplied by Anurag Pandey.
+
+## 1. Personal Identity
+- Full Name: Anurag Pandey
+- Preferred Name: Anurag
+- Current Location: Greater Noida, Uttar Pradesh, India
+- Status: College Student (Second Year Undergraduate)
+- Identity: Computer Science and Engineering Student | Aspiring Software Developer | Technology Enthusiast
+- Career Direction: Software Development, Web Development, Python Programming, Artificial Intelligence, and Emerging Technologies
+
+## 2. Education
+- Degree: Bachelor of Technology (B.Tech)
+- Department: Computer Science and Engineering (CSE Core)
+- Institution: KCC Institute of Technology
+- Affiliated University: Dr. A.P.J. Abdul Kalam Technical University (AKTU)
+- Location: Greater Noida, Uttar Pradesh, India
+- Academic Year: Second Year (Ongoing undergraduate degree)
+- Academic Interests:
+  - Computer Science Fundamentals
+  - Data Structures and Algorithms
+  - Programming
+  - Software Development
+  - Computer Organization and Architecture
+  - Digital Electronics
+  - Discrete Mathematics
+  - Python Programming
+
+## 3. Summary & Objective
+Anurag Pandey is a Computer Science and Engineering student currently pursuing his B.Tech at KCC Institute of Technology, Greater Noida. He focuses on building practical applications, strengthening programming fundamentals, and gaining hands-on experience with frontend development, Python programming, AI-based applications, and cloud technologies. He is seeking internship opportunities, collaborative projects, and entry-level opportunities to apply his knowledge, learn from experienced engineers, and contribute to practical technical work.
+
+## 4. Technical Skills
+No proficiency percentages or advanced specialist claims are asserted.
+- Programming Languages:
+  - Python: Basic programming and problem-solving, working with Python libraries, experimenting with voice assistant applications, learning application development.
+  - JavaScript: Frontend programming, interactive website functionality, learning modern JavaScript concepts.
+- Web Development:
+  - HTML: Website structure, semantic elements, page layouts.
+  - CSS: Styling and layouts, responsive design, visual presentation, animations, and transitions.
+  - JavaScript: Interactive components, dynamic functionality, frontend behavior.
+- Development Tools:
+  - Git: Version control fundamentals.
+  - GitHub: Repository management, code hosting, project collaboration.
+  - Visual Studio Code: Primary code editor and development environment.
+  - Netlify: Website deployment and hosting frontend projects.
+- Cloud & Data Technologies:
+  - Google Cloud Platform: Exploring cloud computing and working through cloud learning labs.
+  - BigQuery: Learning SQL queries and exploring data analysis and cloud data tools.
+  - Cloud Data Analytics: Fundamentals and practical exploration.
+
+## 5. Projects
+
+### 01. Jarvis AI Voice Assistant
+- Category: Python Development / AI / Voice Assistant
+- Project Type: Personal Learning Project
+- Status: Prototype / Learning Project
+- Description: A personal Python-based voice assistant prototype exploring speech interaction and AI-powered functionality.
+- Technologies/Areas: Python, speech-processing libraries, voice interaction, AI integration.
+- Learning Objectives: Strengthen Python skills, understand speech recognition and voice processing, explore AI integration, connect libraries and services, experiment with assistant-style applications.
+
+### 02. REUNITE
+- Category: College Mini Project / Academic Project
+- Project Type: Student Group Project
+- Status: Academic Mini-Project
+- Description: Collaborative college mini-project developed as part of an academic group, focused on teamwork, practical development experience, implementation, and technical presentation.
+
+### 03. Personal Web Development Projects
+- Category: Frontend Development / Web Development
+- Project Type: Personal Learning and Development
+- Status: Ongoing Learning Experiments
+- Description: A collection of personal web development experiments built while learning responsive layouts, interactive components, CSS styling/animations, practical JavaScript, and deployment workflows using Netlify.
+- Technologies: HTML, CSS, JavaScript, Git, GitHub, Netlify.
+
+## 6. Technical Interests (Ongoing Exploration)
+- Software Development: Programming, application development, problem-solving, practical software projects.
+- Web Development: Frontend development, responsive websites, interactive interfaces, modern web technologies.
+- Artificial Intelligence: AI-powered applications, voice assistants, AI integration, experimenting with AI tools.
+- Python Development: Python programming, libraries and modules, automation experiments, application development.
+- Cloud Technologies: Google Cloud Platform, BigQuery, cloud computing fundamentals, data analytics.
+
+## 7. Official Contact & Profiles
+- Email: ap5294584@gmail.com
+- GitHub: https://github.com/ap5294584-ship-it
+- LinkedIn: https://www.linkedin.com/in/anurag-pandey-6685243b0/
+- Instagram: https://www.instagram.com/wzz.anii_28/
+
+## 8. Accuracy Notes
+This profile intentionally omits work history, certifications, awards, CGPA/grades, phone numbers, and quantitative project metrics because none have been supplied or verified.

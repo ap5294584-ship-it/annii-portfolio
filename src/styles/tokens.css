@@ -1,0 +1,85 @@
+/* ==========================================================================
+   ANNII — SLEEK DARK TECH DESIGN TOKENS
+   Deep Black (#050505) · Metallic Silver (#D2D7DC) · Vibrant Red (#FF2A3C)
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --bg-obsidian: #050505;
+  --bg-graphite: #101012;
+  --bg-graphite-soft: #0c0c0e;
+  --bg-dark-grey: #232528;
+  --chrome-silver: #cfd4da;
+  --chrome-white: #e8ecf0; /* Metallic silver-white primary text */
+  --chrome-muted: #9ca3ab; /* >= 7.6:1 contrast on #050505 */
+  --chrome-dim: #7f8790; /* >= 5.5:1 contrast on #050505 */
+  --accent-red: #ff2a3c;
+  --accent-crimson: #b81224;
+
+  /* Metallic silver hairlines & borders */
+  --line-subtle: rgba(207, 212, 218, 0.16);
+  --line-strong: rgba(207, 212, 218, 0.34);
+  --line-dark: #25272b;
+  --glass-bg: rgba(12, 12, 15, 0.72);
+  --glass-bg-strong: rgba(6, 6, 8, 0.88);
+
+  /* Metallic silver gradients (restrained vibrant red sheen) */
+  --grad-chrome-text: linear-gradient(
+    180deg,
+    #f2f4f7 0%,
+    #cfd4da 54%,
+    #8f96a0 100%
+  );
+  --grad-chrome-edge: linear-gradient(
+    90deg,
+    rgba(207, 212, 218, 0) 0%,
+    rgba(207, 212, 218, 0.5) 45%,
+    rgba(255, 42, 60, 0.65) 78%,
+    rgba(184, 18, 36, 0.4) 100%
+  );
+  --grad-chrome-orb: radial-gradient(
+    circle at 32% 28%,
+    #eef1f4 0%,
+    #b6bcc4 22%,
+    #4c5158 48%,
+    #181a1d 72%,
+    #050505 100%
+  );
+
+  /* Font families (wired via next/font/google CSS variables on <html>) */
+  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Fluid type scale */
+  --text-xs: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-base: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.65rem);
+  --text-3xl: clamp(2.75rem, 1.8rem + 4.2vw, 5.75rem);
+  --text-hero: clamp(3.15rem, 1.9rem + 6.4vw, 7.8rem);
+
+  /* Spacing & container */
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad-y: clamp(5rem, 10vh, 9.5rem);
+  --nav-height: 76px;
+
+  /* Motion curve tokens */
+  --ease-chrome: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 380ms;
+  --duration-slow: 720ms;
+
+  /* Layer stack */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-header: 60;
+  --z-overlay: 80;
+  --z-cursor: 100;
+  --z-skip: 120;
+}

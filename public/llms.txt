@@ -1,0 +1,38 @@
+# Annii — Anurag Pandey Portfolio
+
+> Personal tech portfolio for Anurag Pandey (branded as Annii), a second-year B.Tech Computer Science and Engineering (CSE Core) student at KCC Institute of Technology (affiliated with Dr. A.P.J. Abdul Kalam Technical University, AKTU), Greater Noida, Uttar Pradesh, India. Interested in software development, modern web development, Python programming, artificial intelligence, and cloud technologies. Seeking internship opportunities and collaborative projects.
+
+## Identity
+- **Full Name:** Anurag Pandey
+- **Preferred Name:** Anurag
+- **Location:** Greater Noida, Uttar Pradesh, India
+- **Current Status:** Undergraduate College Student (Second Year)
+- **Professional Focus:** Computer Science and Engineering Student | Aspiring Software Developer | Technology Enthusiast
+
+## Education
+- **Degree:** Bachelor of Technology (B.Tech)
+- **Department:** Computer Science and Engineering (CSE Core)
+- **Institution:** KCC Institute of Technology, Greater Noida
+- **Affiliated University:** Dr. A.P.J. Abdul Kalam Technical University (AKTU)
+- **Status:** Ongoing (Second Year)
+
+## Technical Skills (Learning & Practical Experience)
+- **Programming Languages:** Python, JavaScript
+- **Web Development:** HTML, CSS, JavaScript
+- **Development Tools:** Git, GitHub, Visual Studio Code, Netlify
+- **Cloud & Data Technologies:** Google Cloud Platform, BigQuery, Cloud Data Analytics
+
+## Projects
+- **Jarvis AI Voice Assistant** — Prototype / Learning Project (Personal Learning Project). Python-based voice assistant exploration involving speech-processing libraries, voice interaction, and AI integration.
+- **REUNITE** — Academic Mini-Project (Student Group Project). Collaborative college mini-project developed as part of a student team.
+- **Personal Web Development Projects** — Ongoing Learning Experiments. Frontend development projects built with HTML, CSS, JavaScript, Git/GitHub, and Netlify.
+
+## Contact & Official Profiles
+- **Email:** ap5294584@gmail.com
+- **GitHub:** https://github.com/ap5294584-ship-it
+- **LinkedIn:** https://www.linkedin.com/in/anurag-pandey-6685243b0/
+- **Instagram:** https://www.instagram.com/wzz.anii_28/
+
+## Full Profile
+- [Extended machine-readable overview](/llms-full.txt)
+- [Structured JSON profile](/profile.json)

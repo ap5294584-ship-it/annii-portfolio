@@ -1,0 +1,63 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anurag Pandey",
+  "alternateName": ["Annii", "Anurag"],
+  "description": "Second-year B.Tech Computer Science and Engineering (CSE Core) student at KCC Institute of Technology (AKTU), Greater Noida, seeking internship opportunities in software and web development.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Greater Noida",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "email": "mailto:ap5294584@gmail.com",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "KCC Institute of Technology",
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "Dr. A.P.J. Abdul Kalam Technical University (AKTU)"
+    }
+  },
+  "knowsAbout": [
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Git",
+    "GitHub",
+    "Visual Studio Code",
+    "Netlify",
+    "Google Cloud Platform",
+    "BigQuery",
+    "Cloud Data Analytics",
+    "Software Development",
+    "Web Development",
+    "Artificial Intelligence"
+  ],
+  "sameAs": [
+    "https://github.com/ap5294584-ship-it",
+    "https://www.linkedin.com/in/anurag-pandey-6685243b0/",
+    "https://www.instagram.com/wzz.anii_28/"
+  ],
+  "projects": [
+    {
+      "name": "Jarvis AI Voice Assistant",
+      "type": "Personal Learning Project",
+      "status": "Prototype / Learning Project",
+      "technologies": ["Python", "Speech-processing libraries", "Voice interaction", "AI integration"]
+    },
+    {
+      "name": "REUNITE",
+      "type": "Student Group Project",
+      "status": "Academic Mini-Project",
+      "technologies": ["Collaborative development", "Technical presentation"]
+    },
+    {
+      "name": "Personal Web Development Projects",
+      "type": "Personal Learning and Development",
+      "status": "Ongoing Learning Experiments",
+      "technologies": ["HTML", "CSS", "JavaScript", "Git", "GitHub", "Netlify"]
+    }
+  ]
+}

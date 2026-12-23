@@ -1,0 +1,292 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + clamp(1.5rem, 3vh, 2.5rem));
+  padding-bottom: clamp(5rem, 9vh, 6.5rem);
+  overflow: clip;
+  background-color: var(--bg-obsidian);
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 48% at 74% 50%, rgba(255, 42, 60, 0.12) 0%, transparent 66%),
+    radial-gradient(ellipse 36% 40% at 56% 62%, rgba(184, 18, 36, 0.08) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 44% at 18% 28%, rgba(207, 212, 218, 0.05) 0%, transparent 64%);
+}
+
+/* Faint precision tech grid vanishing softly toward the edges */
+.techGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, rgba(207, 212, 218, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(207, 212, 218, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 72% 72% at 62% 50%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 62% 50%, #000 18%, transparent 78%);
+}
+
+.grid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.4vh, 1.85rem);
+  max-width: 780px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 1.25rem;
+}
+
+.eyebrow :global(.mono-label) {
+  letter-spacing: clamp(0.08em, 0.25vw, 0.16em);
+  white-space: nowrap;
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 12px rgba(255, 42, 60, 0.78);
+  flex-shrink: 0;
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 1.05rem + 3.05vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--chrome-white);
+}
+
+.lineMask {
+  display: block;
+  overflow-y: hidden;
+  overflow-x: visible;
+  padding-bottom: 0.06em;
+}
+
+.headlineLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.futureAccent {
+  color: var(--accent-red);
+  text-shadow: 0 0 28px rgba(255, 42, 60, 0.42);
+}
+
+.statement {
+  max-width: 540px;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--chrome-white);
+  font-weight: 400;
+}
+
+.statementMuted {
+  color: var(--chrome-silver);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* Vibrant red primary CTA button */
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.8rem;
+  background: var(--accent-red);
+  color: #f8f9fa;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--accent-red);
+  box-shadow:
+    0 0 26px rgba(255, 42, 60, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    background-color 240ms var(--ease-chrome),
+    border-color 240ms var(--ease-chrome),
+    box-shadow 260ms var(--ease-chrome),
+    transform 240ms var(--ease-chrome);
+}
+
+.primaryBtn:hover {
+  background: #ff4252;
+  border-color: #ff4252;
+  box-shadow:
+    0 0 38px rgba(255, 42, 60, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.coreCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Centered pulsing scroll indicator at the bottom */
+.scrollIndicator {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.1rem, 2.6vh, 2rem);
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--chrome-silver);
+  transition: color var(--duration-fast) ease;
+}
+
+.scrollIndicator:hover {
+  color: var(--accent-red);
+}
+
+.scrollLabel {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: labelPulse 2.4s ease-in-out infinite;
+}
+
+.scrollPill {
+  position: relative;
+  width: 24px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(207, 212, 218, 0.48);
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+  box-shadow: 0 0 16px rgba(255, 42, 60, 0.16);
+  animation: pillPulse 2.4s ease-in-out infinite;
+}
+
+.scrollPulseDot {
+  width: 4px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent-red);
+  box-shadow: 0 0 10px rgba(255, 42, 60, 0.9);
+  animation: scrollDrop 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes pillPulse {
+  0%,
+  100% {
+    border-color: rgba(207, 212, 218, 0.44);
+    box-shadow: 0 0 10px rgba(255, 42, 60, 0.12);
+  }
+  50% {
+    border-color: rgba(255, 42, 60, 0.72);
+    box-shadow: 0 0 22px rgba(255, 42, 60, 0.34);
+  }
+}
+
+@keyframes labelPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    height: 100svh;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: clamp(1rem, 2.2vw, 2.5rem);
+  }
+
+  .coreCol {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 959px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 1rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .grid {
+    gap: 1.15rem;
+  }
+
+  .headline {
+    font-size: clamp(1.38rem, 6.7vw, 2.65rem);
+  }
+
+  .eyebrow :global(.mono-label) {
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (max-width: 400px) {
+  .headline {
+    font-size: 1.44rem;
+  }
+
+  .primaryBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
