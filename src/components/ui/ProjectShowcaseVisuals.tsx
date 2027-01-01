@@ -1,6 +1,11 @@
 import styles from "./ProjectShowcaseVisuals.module.css";
 
-export type ShowcaseVisualId = "jarvis-core" | "reunite-dual" | "web-matrix" | "cloud-tower";
+export type ShowcaseVisualId =
+  | "jarvis-core"
+  | "reunite-dual"
+  | "game-engine"
+  | "repo-graph"
+  | "cloud-tower";
 
 /**
  * Four distinct pure-CSS 3D tech/robot visuals matching each Project showcase
@@ -57,29 +62,54 @@ export function ProjectShowcaseVisual({ id }: { id: ShowcaseVisualId }) {
     );
   }
 
-  if (id === "web-matrix") {
+  if (id === "game-engine") {
     return (
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.haloCrimson} />
-        <div className={styles.uiRig}>
-          <div className={`${styles.uiSheet} ${styles.sheetBack}`}>
-            <span className={styles.sheetGrid} />
+        <div className={styles.gameRig}>
+          {/* 3D Unity terrain grid floor */}
+          <div className={styles.gameGridFloor}>
+            <span className={styles.gameAxisX} />
+            <span className={styles.gameAxisZ} />
           </div>
-          <div className={`${styles.uiSheet} ${styles.sheetMid}`}>
-            <div className={styles.sheetDots}>
-              <i />
-              <i />
-              <i />
-            </div>
-            <span className={styles.sheetHeroBar} />
-            <div className={styles.sheetCols}>
-              <span />
-              <span />
-            </div>
+          {/* Floating 3D player prism + orbital camera arc */}
+          <div className={styles.gameOrbitArc} />
+          <div className={styles.gamePlayer}>
+            <span className={`${styles.gFace} ${styles.gfFront}`} />
+            <span className={`${styles.gFace} ${styles.gfBack}`} />
+            <span className={`${styles.gFace} ${styles.gfRight}`} />
+            <span className={`${styles.gFace} ${styles.gfLeft}`} />
+            <span className={`${styles.gFace} ${styles.gfTop}`} />
           </div>
-          <div className={`${styles.uiSheet} ${styles.sheetFront}`}>
-            <span className={styles.sheetBadge}>HTML · CSS · JS</span>
-            <span className={styles.sheetPulseLine} />
+          {/* Collectible nodes */}
+          <span className={`${styles.pickupNode} ${styles.pickupA}`} />
+          <span className={`${styles.pickupNode} ${styles.pickupB}`} />
+          <span className={styles.gameBadge}>UNITY · C# · 3D</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "repo-graph") {
+    return (
+      <div className={styles.stage} aria-hidden="true">
+        <div className={styles.haloGraph} />
+        <div className={styles.graphRig}>
+          <span className={`${styles.edge} ${styles.edgeA}`} />
+          <span className={`${styles.edge} ${styles.edgeB}`} />
+          <span className={`${styles.edge} ${styles.edgeC}`} />
+          <span className={`${styles.edge} ${styles.edgeD}`} />
+          <div className={`${styles.gNode} ${styles.gNodeRoot}`}>
+            <span>REPO</span>
+          </div>
+          <div className={`${styles.gNode} ${styles.gNodeMidL}`}>
+            <span>README</span>
+          </div>
+          <div className={`${styles.gNode} ${styles.gNodeMidR}`}>
+            <span>GEMMA 4</span>
+          </div>
+          <div className={`${styles.gNode} ${styles.gNodeLeaf}`}>
+            <span>FLOW GRAPH</span>
           </div>
         </div>
       </div>

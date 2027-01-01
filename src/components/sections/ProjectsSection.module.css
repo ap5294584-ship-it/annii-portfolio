@@ -1,6 +1,6 @@
 .track {
   position: relative;
-  height: 400svh;
+  height: 500svh;
   z-index: var(--z-content);
   border-top: 1px solid var(--line-subtle);
 }
@@ -57,7 +57,21 @@
     linear-gradient(155deg, #210609 0%, #120406 55%, #070203 100%);
 }
 
-/* 04 — Dark Gunmetal Slate */
+/* 04 — Dark Graphite-Crimson (Repository Visualizer) */
+.bgGraphiteRed {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(207, 212, 218, 0.022) 0px,
+      rgba(207, 212, 218, 0.022) 1px,
+      transparent 1px,
+      transparent 36px
+    ),
+    radial-gradient(ellipse 54% 50% at 48% 50%, rgba(255, 42, 60, 0.14) 0%, transparent 70%),
+    linear-gradient(160deg, #161418 0%, #0d0c10 56%, #070709 100%);
+}
+
+/* 05 — Dark Gunmetal Slate */
 .bgGunmetalSlate {
   background:
     radial-gradient(ellipse 58% 52% at 48% 50%, rgba(132, 152, 178, 0.14) 0%, transparent 68%),

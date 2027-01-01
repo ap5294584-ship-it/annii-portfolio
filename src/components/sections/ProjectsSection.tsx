@@ -26,9 +26,12 @@ interface ShowcaseSlide {
 }
 
 /**
- * Four-slide interactive showcase anchored strictly in Anurag Pandey's real
- * verified profile, paired with the four requested atmospheric background tones
- * (Obsidian Black, Dark Brushed Silver, Deep Crimson-Black, Dark Gunmetal Slate).
+ * Five-slide interactive scroll showcase (`500svh`):
+ * 01 Jarvis AI Voice Assistant
+ * 02 REUNITE (real GitHub description + direct repo link)
+ * 03 3D Game (Unity / C# / HLSL / ShaderLab — direct repo link)
+ * 04 Repository Visualizer (Python / Gradio / Gemma 4 — direct repo link)
+ * 05 Cloud & Data Learning Labs
  */
 const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
   {
@@ -43,39 +46,56 @@ const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
       "Personal Python-based voice assistant prototype exploring speech recognition, voice interaction, and AI integration while strengthening core Python problem-solving.",
     technologies: ["Python", "Speech Processing", "Voice Interaction", "AI Integration"],
     link: "https://github.com/ap5294584-ship-it",
-    linkLabel: "GitHub Profile",
+    linkLabel: "View on GitHub",
     note: "Conceptual 3D visual — prototype / ongoing learning project.",
   },
   {
     index: "02",
     id: "reunite",
     title: "REUNITE",
-    conceptTag: "Collaborative Student Build",
+    conceptTag: "Lost & Found Community Platform",
     status: "Academic Mini-Project",
     bgClass: styles.bgBrushedSilver,
     visualId: "reunite-dual",
     description:
-      "College mini-project developed collaboratively within a B.Tech CSE (Core) student team—representing teamwork, practical development workflow, and technical presentation.",
-    technologies: ["Student Group Project", "Teamwork", "Implementation", "Presentation"],
-    note: "Conceptual 3D visual — no project documentation or screenshots supplied.",
+      "A Lost and Found community platform letting users report lost or found items, browse and search listings by keyword, filter by category and status, and manage entries.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "Group Project"],
+    link: "https://github.com/ap5294584-ship-it/Reunite",
+    linkLabel: "View on GitHub",
+    note: "GitHub repository created — source files awaiting push.",
   },
   {
     index: "03",
-    id: "web-projects",
-    title: "Personal Web Development Projects",
-    conceptTag: "Cyber-UI & Motion Experiments",
-    status: "Ongoing Learning Experiments",
+    id: "3d-game",
+    title: "3D Game",
+    conceptTag: "Unity 3D & Gameplay Systems",
+    status: "GitHub Repository",
     bgClass: styles.bgCrimsonBlack,
-    visualId: "web-matrix",
+    visualId: "game-engine",
     description:
-      "Hands-on frontend builds focused on responsive layouts, semantic HTML, modern CSS styling and animations, interactive JavaScript behavior, and Netlify deployment.",
-    technologies: ["HTML", "CSS", "JavaScript", "Git & GitHub", "Netlify"],
-    link: "https://github.com/ap5294584-ship-it",
-    linkLabel: "GitHub Profile",
-    note: "Conceptual 3D visual representing ongoing frontend experiments.",
+      "Unity 3D game project featuring C# third-person and player movement scripts, camera follow, collectible pickups, respawn logic, motion audio, and TextMesh Pro shaders.",
+    technologies: ["Unity", "C#", "HLSL", "ShaderLab"],
+    link: "https://github.com/ap5294584-ship-it/3d-game",
+    linkLabel: "View on GitHub",
+    note: "Source code published on GitHub under ap5294584-ship-it/3d-game.",
   },
   {
     index: "04",
+    id: "repo-visualizer",
+    title: "Repository Visualizer",
+    conceptTag: "AI Repo Analyzer & Flow Graphs",
+    status: "GitHub Repository",
+    bgClass: styles.bgGraphiteRed,
+    visualId: "repo-graph",
+    description:
+      "Python and Gradio tool powered by Gemma 4 (Google GenAI SDK) that fetches any public GitHub README, breaks down its stack and modules, and generates a Mermaid.js execution flow graph.",
+    technologies: ["Python", "Gradio", "Google GenAI", "Gemma 4", "Mermaid.js"],
+    link: "https://github.com/ap5294584-ship-it/Repository-Visulizer",
+    linkLabel: "View on GitHub",
+    note: "Source code published on GitHub under ap5294584-ship-it/Repository-Visulizer.",
+  },
+  {
+    index: "05",
     id: "cloud-labs",
     title: "Cloud & Data Learning Labs",
     conceptTag: "Controller & Cloud Exploration",
@@ -85,9 +105,12 @@ const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
     description:
       "Structured self-directed exploration across Google Cloud Platform learning labs, BigQuery SQL queries, and cloud data analytics fundamentals alongside CSE coursework.",
     technologies: ["Google Cloud Platform", "BigQuery", "SQL Queries", "Cloud Data Analytics"],
-    note: "Conceptual 3D visual — lab exploration, not a commercial IoT controller.",
+    note: "Conceptual 3D visual — ongoing cloud & data lab exploration.",
   },
 ];
+
+const SLIDE_COUNT = SHOWCASE_SLIDES.length;
+const TOTAL_LABEL = String(SLIDE_COUNT).padStart(2, "0");
 
 export function ProjectsSection() {
   const trackRef = useRef<HTMLElement>(null);
@@ -116,12 +139,14 @@ export function ProjectsSection() {
       const raw = -rect.top / scrollable;
       const progress = Math.max(0, Math.min(1, raw));
 
-      // Update continuous red horizontal progress bar directly via CSS var (zero re-render)
+      // Continuous red horizontal progress bar driven via CSS var (zero re-render)
       stage.style.setProperty("--proj-progress", progress.toFixed(4));
 
-      // Discrete slide index 0..3 updating cleanly in both scroll directions
+      // Discrete slide index 0..(SLIDE_COUNT - 1) updating smoothly both directions
       const nextIndex =
-        progress >= 0.999 ? 3 : Math.min(3, Math.floor(progress * 4));
+        progress >= 0.999
+          ? SLIDE_COUNT - 1
+          : Math.min(SLIDE_COUNT - 1, Math.floor(progress * SLIDE_COUNT));
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
@@ -145,8 +170,7 @@ export function ProjectsSection() {
     if (!track) return;
     const top = track.getBoundingClientRect().top + window.scrollY;
     const span = Math.max(0, track.offsetHeight - window.innerHeight);
-    // Target mid-slice cleanly so it always lands unambiguously on slide idx
-    const targetY = top + ((idx + 0.18) / 4) * span;
+    const targetY = top + ((idx + 0.18) / SLIDE_COUNT) * span;
     scrollTo(targetY, { offset: 0 });
   };
 
@@ -167,6 +191,17 @@ export function ProjectsSection() {
                     <li key={t} className={styles.techTag}>{t}</li>
                   ))}
                 </ul>
+                {slide.link ? (
+                  <a
+                    href={slide.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.githubLink}
+                  >
+                    <span>{slide.linkLabel}</span>
+                    <ArrowUpRight size={14} strokeWidth={1.8} />
+                  </a>
+                ) : null}
               </div>
               <div className={styles.reducedVisual}>
                 <ProjectShowcaseVisual id={slide.visualId} />
@@ -186,7 +221,7 @@ export function ProjectsSection() {
       aria-label="Featured Projects Scroll Showcase"
     >
       <div ref={stageRef} className={styles.stickyStage}>
-        {/* Four crossfading atmospheric background tone layers */}
+        {/* Five crossfading atmospheric background tone layers */}
         {SHOWCASE_SLIDES.map((slide, idx) => (
           <div
             key={`bg-${slide.id}`}
@@ -225,7 +260,7 @@ export function ProjectsSection() {
             <div className={styles.stepControls} role="tablist" aria-label="Jump to project slide">
               <span className={styles.counterLabel}>
                 <strong>{SHOWCASE_SLIDES[activeIndex].index}</strong>
-                <span>/ 04</span>
+                <span>/ {TOTAL_LABEL}</span>
               </span>
               <div className={styles.stepPills}>
                 {SHOWCASE_SLIDES.map((slide, idx) => (
@@ -268,45 +303,49 @@ export function ProjectsSection() {
 
           {/* Lower editorial metadata strip */}
           <div className={styles.bottomInfoWrap}>
-            {SHOWCASE_SLIDES.map((slide, idx) => (
-              <article
-                key={`info-${slide.id}`}
-                className={`${styles.bottomInfoItem} ${
-                  idx === activeIndex ? styles.infoActive : ""
-                }`}
-                aria-hidden={idx !== activeIndex}
-              >
-                <div className={styles.infoLeft}>
-                  <p className={styles.statusLine}>{slide.status}</p>
-                  <p className={styles.description}>{slide.description}</p>
-                </div>
-
-                <div className={styles.infoRight}>
-                  <ul className={styles.techRow}>
-                    {slide.technologies.map((tech) => (
-                      <li key={tech} className={styles.techTag}>
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className={styles.metaFooter}>
-                    <span className={styles.note}>{slide.note}</span>
-                    {slide.link ? (
-                      <a
-                        href={slide.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.githubLink}
-                        data-cursor="OPEN"
-                      >
-                        <span>{slide.linkLabel}</span>
-                        <ArrowUpRight size={14} strokeWidth={1.8} />
-                      </a>
-                    ) : null}
+            {SHOWCASE_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <article
+                  key={`info-${slide.id}`}
+                  className={`${styles.bottomInfoItem} ${
+                    isActive ? styles.infoActive : ""
+                  }`}
+                  aria-hidden={!isActive}
+                >
+                  <div className={styles.infoLeft}>
+                    <p className={styles.statusLine}>{slide.status}</p>
+                    <p className={styles.description}>{slide.description}</p>
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  <div className={styles.infoRight}>
+                    <ul className={styles.techRow}>
+                      {slide.technologies.map((tech) => (
+                        <li key={tech} className={styles.techTag}>
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className={styles.metaFooter}>
+                      <span className={styles.note}>{slide.note}</span>
+                      {slide.link ? (
+                        <a
+                          href={slide.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={isActive ? 0 : -1}
+                          className={styles.githubLink}
+                          data-cursor="OPEN"
+                        >
+                          <span>{slide.linkLabel}</span>
+                          <ArrowUpRight size={14} strokeWidth={1.8} />
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 

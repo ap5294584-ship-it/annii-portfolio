@@ -16,25 +16,28 @@
 .haloRed,
 .haloSilver,
 .haloCrimson,
+.haloGraph,
 .haloSlate {
   position: absolute;
   width: 82%;
   height: 82%;
   border-radius: 50%;
-  filter: blur(26px);
 }
 
 .haloRed {
-  background: radial-gradient(circle, rgba(255, 42, 60, 0.28) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 42, 60, 0.24) 0%, rgba(184, 18, 36, 0.08) 40%, transparent 72%);
 }
 .haloSilver {
-  background: radial-gradient(circle, rgba(207, 212, 218, 0.2) 0%, rgba(255, 42, 60, 0.12) 45%, transparent 74%);
+  background: radial-gradient(circle, rgba(207, 212, 218, 0.18) 0%, rgba(255, 42, 60, 0.1) 44%, transparent 74%);
 }
 .haloCrimson {
-  background: radial-gradient(circle, rgba(255, 42, 60, 0.34) 0%, rgba(140, 12, 24, 0.22) 44%, transparent 74%);
+  background: radial-gradient(circle, rgba(255, 42, 60, 0.28) 0%, rgba(140, 12, 24, 0.14) 44%, transparent 74%);
+}
+.haloGraph {
+  background: radial-gradient(circle, rgba(255, 42, 60, 0.22) 0%, rgba(207, 212, 218, 0.1) 46%, transparent 74%);
 }
 .haloSlate {
-  background: radial-gradient(circle, rgba(140, 160, 185, 0.18) 0%, rgba(255, 42, 60, 0.12) 46%, transparent 74%);
+  background: radial-gradient(circle, rgba(140, 160, 185, 0.16) 0%, rgba(255, 42, 60, 0.1) 46%, transparent 74%);
 }
 
 /* ==========================================================================
@@ -219,103 +222,169 @@
 }
 
 /* ==========================================================================
-   03 — Cyber-UI Multi-Layer Matrix (Personal Web Development Projects)
+   03 — 3D Game World Rig (Unity / C# / Shaders)
    ========================================================================== */
-.uiRig {
+.gameRig {
   position: relative;
   width: var(--v-size);
   height: var(--v-size);
-  transform-style: preserve-3d;
-  transform: rotateX(22deg) rotateY(-24deg);
-  animation: uiFloat 7.4s ease-in-out infinite;
-}
-
-.uiSheet {
-  position: absolute;
-  inset: 14%;
-  border: 1.5px solid rgba(207, 212, 218, 0.45);
-  background: linear-gradient(145deg, rgba(255, 42, 60, 0.14), rgba(18, 8, 10, 0.9) 62%, rgba(8, 3, 4, 0.96));
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.sheetBack {
-  transform: translate3d(-24px, -22px, -62px);
-  border-color: rgba(255, 42, 60, 0.52);
-}
-
-.sheetGrid {
-  flex: 1;
-  background:
-    linear-gradient(90deg, rgba(255, 42, 60, 0.22) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(207, 212, 218, 0.14) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.sheetMid {
-  transform: translateZ(0px);
-}
-
-.sheetDots {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.sheetDots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(207, 212, 218, 0.48);
-}
-
-.sheetDots i:first-child {
-  background: #ff2a3c;
-  box-shadow: 0 0 8px #ff2a3c;
-}
-
-.sheetHeroBar {
-  height: 28%;
-  border: 1px solid rgba(255, 42, 60, 0.45);
-  background: linear-gradient(90deg, rgba(255, 42, 60, 0.36), rgba(232, 236, 240, 0.08));
-}
-
-.sheetCols {
-  flex: 1;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.55rem;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: dualFloat 7.2s ease-in-out infinite;
 }
 
-.sheetCols span {
-  border: 1px solid rgba(207, 212, 218, 0.26);
-  background: rgba(232, 236, 240, 0.06);
+.gameGridFloor {
+  position: relative;
+  width: 86%;
+  height: 86%;
+  transform: rotateX(68deg) rotateZ(-28deg) translateZ(-36px);
+  border: 1.5px solid rgba(255, 42, 60, 0.65);
+  background:
+    linear-gradient(90deg, rgba(207, 212, 218, 0.2) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(207, 212, 218, 0.2) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 42, 60, 0.18), rgba(10, 4, 5, 0.9) 70%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72), inset 0 0 24px rgba(255, 42, 60, 0.18);
 }
 
-.sheetFront {
-  inset: 58% 4% 2% 32%;
-  transform: translate3d(20px, 12px, 68px);
-  border-color: rgba(255, 42, 60, 0.85);
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(145deg, rgba(36, 10, 14, 0.94), rgba(10, 4, 6, 0.98));
+.gameAxisX,
+.gameAxisZ {
+  position: absolute;
+  background: rgba(255, 42, 60, 0.8);
+  box-shadow: 0 0 10px rgba(255, 42, 60, 0.8);
+}
+.gameAxisX { left: 0; right: 0; top: 50%; height: 1.5px; }
+.gameAxisZ { top: 0; bottom: 0; left: 50%; width: 1.5px; }
+
+.gameOrbitArc {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(232, 236, 240, 0.42);
+  border-top-color: #ff2a3c;
+  transform: rotateX(58deg) rotateY(14deg);
+  animation: spinZ 16s linear infinite;
 }
 
-.sheetBadge {
+.gamePlayer {
+  --p-s: calc(var(--v-size) * 0.22);
+  --p-h: calc(var(--p-s) / 2);
+  position: absolute;
+  width: var(--p-s);
+  height: var(--p-s);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg) translateY(-18px);
+  animation: playerBob 3.4s ease-in-out infinite;
+}
+
+.gFace {
+  position: absolute;
+  width: var(--p-s);
+  height: var(--p-s);
+  border: 1.5px solid rgba(232, 236, 240, 0.78);
+  background: linear-gradient(145deg, rgba(255, 42, 60, 0.36), rgba(18, 8, 10, 0.92));
+  box-shadow: inset 0 0 14px rgba(255, 42, 60, 0.36);
+}
+.gfFront { transform: translateZ(var(--p-h)); }
+.gfBack { transform: rotateY(180deg) translateZ(var(--p-h)); }
+.gfRight { transform: rotateY(90deg) translateZ(var(--p-h)); }
+.gfLeft { transform: rotateY(-90deg) translateZ(var(--p-h)); }
+.gfTop { transform: rotateX(90deg) translateZ(var(--p-h)); background: linear-gradient(135deg, #f2f4f7, #ff2a3c); }
+
+.pickupNode {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: #ff2a3c;
+  border: 1px solid #f2f4f7;
+  box-shadow: 0 0 16px rgba(255, 42, 60, 0.85);
+}
+.pickupA { top: 24%; right: 18%; }
+.pickupB { bottom: 26%; left: 18%; background: #e8ecf0; box-shadow: 0 0 12px rgba(232, 236, 240, 0.7); }
+
+.gameBadge {
+  position: absolute;
+  bottom: 4%;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 42, 60, 0.72);
+  background: rgba(14, 5, 7, 0.9);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   letter-spacing: 0.16em;
   color: #e8ecf0;
   white-space: nowrap;
 }
 
-.sheetPulseLine {
-  width: 65%;
+/* ==========================================================================
+   04 — Repository Visualizer Flow Graph (Python · Gradio · Gemma 4)
+   ========================================================================== */
+.graphRig {
+  position: relative;
+  width: var(--v-size);
+  height: var(--v-size);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: uiFloat 7.4s ease-in-out infinite;
+}
+
+.gNode {
+  position: absolute;
+  padding: 0.58rem 0.92rem;
+  border: 1.5px solid rgba(207, 212, 218, 0.55);
+  background: linear-gradient(145deg, rgba(28, 30, 36, 0.94), rgba(8, 8, 11, 0.98));
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #e8ecf0;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.72);
+  white-space: nowrap;
+}
+
+.gNodeRoot {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) translateZ(48px);
+  border-color: rgba(232, 236, 240, 0.8);
+}
+.gNodeMidL {
+  top: 44%;
+  left: 6%;
+  transform: translateZ(20px);
+}
+.gNodeMidR {
+  top: 44%;
+  right: 6%;
+  transform: translateZ(26px);
+  border-color: rgba(255, 42, 60, 0.82);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.72), 0 0 22px rgba(255, 42, 60, 0.34);
+}
+.gNodeLeaf {
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%) translateZ(56px);
+  border-color: rgba(255, 42, 60, 0.9);
+  background: linear-gradient(145deg, rgba(46, 12, 16, 0.94), rgba(10, 4, 6, 0.98));
+}
+
+.edge {
+  position: absolute;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ff2a3c, transparent);
-  box-shadow: 0 0 12px #ff2a3c;
+  background: linear-gradient(90deg, #e8ecf0, #ff2a3c);
+  box-shadow: 0 0 10px rgba(255, 42, 60, 0.55);
+  transform-origin: left center;
+}
+.edgeA { top: 22%; left: 48%; width: 32%; transform: rotate(132deg); }
+.edgeB { top: 22%; left: 52%; width: 32%; transform: rotate(48deg); }
+.edgeC { top: 55%; left: 26%; width: 32%; transform: rotate(42deg); }
+.edgeD { top: 55%; left: 74%; width: 32%; transform: rotate(138deg); }
+
+@keyframes playerBob {
+  0%, 100% { transform: rotateX(-24deg) rotateY(38deg) translateY(-22px); }
+  50% { transform: rotateX(-24deg) rotateY(56deg) translateY(-6px); }
 }
 
 /* ==========================================================================
@@ -431,7 +500,10 @@
   .botRig,
   .dualRig,
   .dualOrbitRing,
-  .uiRig,
+  .gameRig,
+  .gameOrbitArc,
+  .gamePlayer,
+  .graphRig,
   .towerRig {
     animation: none !important;
   }
